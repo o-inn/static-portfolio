@@ -1,229 +1,31 @@
----
-layout: home
-title: "Eoghan Sullivan — IT, Networking & Infrastructure"
-description: "Homelab-driven IT portfolio. Networking, server administration, and security fundamentals — certification roadmap and hands-on build/break/fix writeups."
-terminal_log: true
----
-
-<!-- HERO -->
-<section class="hero">
-  <div>
-    <div class="eyebrow">STATUS: OPEN TO WORK</div>
-    <h1>Building the skills first.<br>The <span class="accent">title</span> is catching up.</h1>
-    <p class="lede">I'm Eoghan — moving from support &amp; web work into networking and infrastructure, with security fundamentals building alongside. Currently working toward CCNA, running a self-built home lab, and documenting every build along the way.</p>
-    <div class="cta-row">
-      <a class="btn primary" href="{{ '/homelab/' | relative_url }}">See the homelab →</a>
-      <a class="btn" href="{{ '/contact/' | relative_url }}">Get in touch</a>
-    </div>
-  </div>
-
-  <div class="terminal" role="img" aria-label="Simulated terminal log showing career transition milestones">
-    <div class="terminal-bar">
-      <span class="terminal-dot" style="background:#E06C75"></span>
-      <span class="terminal-dot" style="background:#E8A33D"></span>
-      <span class="terminal-dot" style="background:#6FCF97"></span>
-      <span class="terminal-title">homelab-server — transition.log</span>
-    </div>
-    <div class="terminal-body" id="termBody"></div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="section-head">
-    <span class="section-num">01</span>
-    <h2>About</h2>
-  </div>
-  <div class="about-grid">
-    <div class="about-body">
-      <p>My professional background is in customer and technical support, working hands-on across <strong>Shopify and WordPress</strong> for small businesses — real client-facing troubleshooting, SQL/database work, and server-side fundamentals. Good grounding, but I wanted to be the person fixing the underlying problem, not just the ticket in front of me.</p>
-      <p>Outside of work, I run a home server as a self-directed learning project — <strong>Wazuh for SIEM, Suricata for intrusion detection, and Grafana/Prometheus/Loki</strong> for observability, all containerised with Docker. It's not production experience, but it's real, hands-on practice: I break it, I fix it, and I write up what happened — including the time I filled the disk and took down my own SIEM.</p>
-      <p>Right now I'm applying for technical support and networking roles, working through <strong>CCNA</strong> with <strong>Security+</strong> up next. I'm keeping my options open between networking and security — both play to the same strengths: understanding how systems actually work, and being the one who fixes the root cause.</p>
-    </div>
-
-    <figure class="about-photo-card">
-      <img src="{{ '/assets/img/eoghan-sullivan-portrait.jpg' | relative_url }}" alt="Eoghan Sullivan outside the HubSpot office">
-    </figure>
-  </div>
-</section>
-
-<!-- HOMELAB -->
-<section id="homelab">
-  <div class="section-head">
-    <span class="section-num">02</span>
-    <h2>Homelab &amp; Incidents</h2>
-    <span class="section-sub">self-directed homelab — build/break/fix logs</span>
-  </div>
-  <div class="log-list">
-
-    <article class="log-entry">
-      <div class="log-meta">
-        <span class="sev ok">RESOLVED</span>
-        <span class="ts">incident-001</span>
-      </div>
-      <div class="log-content">
-        <h3>Full-disk crisis takes down OpenSearch/Wazuh</h3>
-        <p>Log growth silently filled the host volume, crashing the SIEM stack mid-monitoring. Diagnosed root cause, reclaimed storage, and rebuilt retention rules so it can't happen quietly again.</p>
-        <div class="stack-pills"><span class="pill">Wazuh</span><span class="pill">OpenSearch</span><span class="pill">Docker</span></div>
-      </div>
-    </article>
-
-    <article class="log-entry">
-      <div class="log-meta">
-        <span class="sev info">BUILT</span>
-        <span class="ts">build-014</span>
-      </div>
-      <div class="log-content">
-        <h3>SIEM + IDS stack from scratch</h3>
-        <p>Stood up Wazuh for log analysis and alerting alongside Suricata for network intrusion detection, all running on Docker via Dockge for stack management.</p>
-        <div class="stack-pills"><span class="pill">Wazuh</span><span class="pill">Suricata</span><span class="pill">Dockge</span></div>
-      </div>
-    </article>
-
-    <article class="log-entry">
-      <div class="log-meta">
-        <span class="sev info">BUILT</span>
-        <span class="ts">build-021</span>
-      </div>
-      <div class="log-content">
-        <h3>Observability layer: Grafana, Prometheus, Loki</h3>
-        <p>Full metrics-and-logs pipeline so every other service on the box is actually watchable, not just running blind. Promtail ships logs, Grafana makes them legible.</p>
-        <div class="stack-pills"><span class="pill">Grafana</span><span class="pill">Prometheus</span><span class="pill">Loki</span><span class="pill">Promtail</span></div>
-      </div>
-    </article>
-
-    <article class="log-entry">
-      <div class="log-meta">
-        <span class="sev warn">IN PROGRESS</span>
-        <span class="ts">build-027</span>
-      </div>
-      <div class="log-content">
-        <h3>Access &amp; automation: Authentik, n8n, Cloudflare Tunnel</h3>
-        <p>Centralising identity with Authentik, exposing services securely via Cloudflare Tunnel, and automating the boring parts with n8n.</p>
-        <div class="stack-pills"><span class="pill">Authentik</span><span class="pill">n8n</span><span class="pill">Cloudflare Tunnel</span></div>
-      </div>
-    </article>
-
-    <article class="log-entry">
-      <div class="log-meta">
-        <span class="sev ok">BUILT</span>
-        <span class="ts">build-009</span>
-      </div>
-      <div class="log-content">
-        <h3>Terminal password manager</h3>
-        <p>Python CLI tool storing credentials encrypted at rest in PostgreSQL, decrypting only on lookup. Search by site, username, or entry name, with random password generation built in.</p>
-        <div class="stack-pills"><span class="pill">Python</span><span class="pill">PostgreSQL</span><span class="pill">cryptography</span></div>
-        <div class="stack-pills"><a href="https://github.com/o-inn/milestone-3-password-manager" target="_blank" rel="noopener" class="mono-link">View on GitHub →</a></div>
-      </div>
-    </article>
-
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="section-head">
-    <span class="section-num">03</span>
-    <h2>Projects</h2>
-    <span class="section-sub">curated GitHub projects</span>
-  </div>
-  <article class="project-card project-card-empty">
-    <div class="project-card-head">
-      <span class="sev warn">PENDING</span>
-      <span class="ts">projects</span>
-    </div>
-    <h3>No projects to show currently</h3>
-    <p>Projects live on a dedicated page so the homepage stays focused. This area is ready for curated GitHub work once there is something worth highlighting.</p>
-    <div class="project-card-footer">
-      <a class="mono-link" href="{{ '/projects/' | relative_url }}">Open projects page →</a>
-    </div>
-  </article>
-</section>
-
-<!-- ROADMAP -->
-<section id="roadmap">
-  <div class="section-head">
-    <span class="section-num">04</span>
-    <h2>Certification Roadmap</h2>
-  </div>
-  <div class="roadmap">
-    <div class="road-step active">
-      <div class="road-dot"></div>
-      <div class="road-label">In progress</div>
-      <h3>Cisco CCNA</h3>
-      <p>Core networking: routing, switching, and network fundamentals — the backbone skill set for networking and technical support roles, and the base everything else builds on.</p>
-    </div>
-    <div class="road-step">
-      <div class="road-dot"></div>
-      <div class="road-label">Next</div>
-      <h3>CompTIA Security+</h3>
-      <p>Core security foundation, building directly on the networking base from CCNA.</p>
-    </div>
-    <div class="road-step">
-      <div class="road-dot"></div>
-      <div class="road-label">Then</div>
-      <h3>CompTIA CySA+</h3>
-      <p>Analyst-focused follow-on: detection, analysis, and response — the direct line to a Security Analyst / SOC role.</p>
-    </div>
-    <div class="road-step">
-      <div class="road-dot"></div>
-      <div class="road-label">Complementary</div>
-      <h3>Splunk Core Certified User</h3>
-      <p>Hands-on with the industry-standard SIEM platform — searches, dashboards, and reporting in the tool most SOC/analyst job postings actually name.</p>
-    </div>
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills">
-  <div class="section-head">
-    <span class="section-num">05</span>
-    <h2>Skills</h2>
-  </div>
-  <div class="skills-grid">
-    <div class="skill-cell">
-      <h4>Platforms</h4>
-      <ul>
-        <li>Shopify, WordPress</li>
-        <li>Windows &amp; UNIX server basics</li>
-        <li>Web/app server familiarity</li>
-      </ul>
-    </div>
-    <div class="skill-cell">
-      <h4>Data &amp; Automation</h4>
-      <ul>
-        <li>SQL &amp; databases</li>
-        <li>n8n workflow automation</li>
-        <li>Splunk (SPL, dashboards)</li>
-      </ul>
-    </div>
-    <div class="skill-cell">
-      <h4>Monitoring &amp; Detection <span class="muted-label">— self-directed</span></h4>
-      <ul>
-        <li>Wazuh (SIEM)</li>
-        <li>Suricata (IDS)</li>
-        <li>Grafana / Prometheus / Loki</li>
-      </ul>
-    </div>
-    <div class="skill-cell">
-      <h4>Infrastructure <span class="muted-label">— self-directed</span></h4>
-      <ul>
-        <li>Docker &amp; Dockge/Arcane</li>
-        <li>Linux server administration</li>
-        <li>Cloudflare Tunnel, Authentik</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="section-head">
-    <span class="section-num">06</span>
-    <h2>Contact</h2>
-  </div>
-  <p class="contact-note">For roles, questions, or networking, use the contact page.</p>
-  <div class="cta-row">
-    <a class="btn primary" href="{{ '/contact/' | relative_url }}">Open contact page →</a>
-  </div>
-</section>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eoghan Sullivan — Independent software maker</title>
+<meta name="description" content="Small, thoughtful software built by Eoghan Sullivan in Ireland. Meet Blurb’d and GetPlainly.">
+<style>
+:root{--ink:#23231f;--muted:#6d6c63;--paper:#f8f7f1;--line:#deddd3;--green:#c9dcaa;--rose:#e9c2c9;--orange:#f15b43}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:3px solid #467e47;outline-offset:4px}button{font:inherit;cursor:pointer}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.04;letter-spacing:-.055em}p{color:var(--muted)}.shell{width:min(1120px,calc(100% - 64px));margin:auto}.nav{height:84px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:22px}.wordmark{font-size:23px;font-weight:850;letter-spacing:-1.6px}.wordmark i{color:#68894e;font-style:normal}.navlinks{display:flex;gap:28px;align-items:center;font-size:14px;font-weight:650}.navlinks a:hover{text-decoration:underline;text-underline-offset:5px}.navlinks .contact{border:1px solid var(--ink);padding:9px 16px;border-radius:6px}.hero{padding:97px 0 74px;display:grid;grid-template-columns:1fr 315px;gap:40px;align-items:end}.eyebrow,.label{font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:750}.eyebrow{display:flex;align-items:center;gap:9px;margin-bottom:20px}.dot{width:9px;height:9px;background:#76994e;border-radius:50%;box-shadow:0 0 0 4px #dce5ce}.hero h1{font-size:clamp(54px,7vw,87px);font-weight:760;max-width:820px}.hero h1 em{font-style:normal;color:#75845e}.hero-side p{font-size:17px;line-height:1.65;margin-bottom:23px}.button{display:inline-flex;align-items:center;gap:13px;border:1px solid var(--ink);padding:11px 17px;border-radius:6px;font-weight:700;font-size:14px;color:var(--paper);background:var(--ink)}.button:hover{background:#46523a}.sectionhead{border-top:1px solid var(--line);padding-top:22px;display:flex;align-items:baseline;justify-content:space-between;margin-bottom:24px}.sectionhead h2{font-size:32px}.sectionhead span{font-size:12px;color:var(--muted);font-weight:600}.products{display:grid;grid-template-columns:1fr 1fr;gap:20px}.product{overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#fffefa;display:flex;flex-direction:column}.art{height:306px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:28px}.art.blurb{background:var(--rose)}.art.plain{background:#f5dc8f}.art .watermark{position:absolute;font-size:155px;font-weight:850;letter-spacing:-.13em;opacity:.10;line-height:1;bottom:-17px;left:-9px;user-select:none;pointer-events:none}.miniapp{position:relative;width:min(100%,386px);background:#fffaf9;border-radius:12px;box-shadow:0 15px 40px #552d3b2b;border:1px solid #b78e98;padding:17px;transform:rotate(-2deg)}.browserline{display:flex;align-items:center;gap:4px;color:#8c6470;font-size:11px;font-weight:700;padding-bottom:11px;border-bottom:1px solid #f0d7dc}.browserline span{width:7px;height:7px;background:#cda4af;border-radius:50%}.browserline b{margin-left:auto}.miniheader{display:flex;align-items:center;justify-content:space-between;padding:15px 0 10px;font-size:13px;font-weight:800}.miniheader strong{background:#f1d8de;color:#7a4556;padding:4px 8px;border-radius:5px;font-size:10px}.snippet{background:white;border:1px solid #ead8dc;border-radius:7px;padding:13px;color:#4f3e43;font-size:12px;min-height:77px}.snippet code{font-size:11px;color:#a3506e;background:#f8e9ed;padding:4px;border-radius:4px}.snippet .expanded{display:block;margin-top:8px;font-size:13px;line-height:1.5}.try{border:0;background:#795161;border-radius:5px;color:white;font-size:11px;font-weight:800;padding:7px 10px;display:block;margin:10px 0 0 auto}.privacy{width:min(100%,320px);background:#fff9e8;border:2px solid #25231c;border-radius:11px;box-shadow:7px 7px #25231c;transform:rotate(2deg);padding:17px;position:relative}.privacy-top{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:2px solid #26251f;padding-bottom:12px}.privacy-top strong{letter-spacing:-.07em;font-size:22px;line-height:1}.privacy-top small{background:#ffd55e;border:1px solid #25231c;font-weight:850;padding:3px 6px;border-radius:3px;font-size:9px}.privacy h4{font-size:14px;letter-spacing:-.02em;margin:12px 0 8px}.privacy-line{display:flex;align-items:center;gap:9px;font-size:11px;font-weight:750;margin:7px 0;color:#33332b}.privacy-line i{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border:1px solid #302c23;border-radius:5px;background:#c9dfac;font-size:12px}.privacy-line:nth-of-type(3) i{background:#ffcf77}.policy-toggle{background:var(--orange);border:1.5px solid #25231c;box-shadow:2px 2px #25231c;border-radius:4px;padding:5px 10px;margin-top:9px;font-size:11px;font-weight:850}.privacy-extra{font-size:11px;margin:9px 0 0;line-height:1.4;color:#4c493f}.projectcopy{padding:25px 27px 28px;flex:1;display:flex;flex-direction:column;gap:13px}.titleline{display:flex;align-items:center;gap:8px;justify-content:space-between}.titleline h3{font-size:31px}.badge{display:flex;align-items:center;gap:6px;background:#e8eddd;color:#4b6139;border-radius:100px;padding:5px 9px;font-size:10px;font-weight:800;white-space:nowrap}.badge:before{content:"";width:6px;height:6px;border-radius:50%;background:#789758}.badge.early{background:#f8ead2;color:#78623b}.badge.early:before{background:#af8239}.projectcopy p{font-size:15px;max-width:440px}.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}.chip{font-size:10px;font-weight:700;border:1px solid var(--line);border-radius:4px;padding:4px 8px;color:#656459}.projectcopy .label{font-size:10px;margin-top:2px;color:#7a7569}.about{display:grid;grid-template-columns:1fr 1.15fr;gap:52px;padding:60px 0}.about h2{font-size:clamp(33px,4vw,47px);max-width:400px}.about p{font-size:17px;max-width:540px;margin-bottom:22px}.about .label{display:block;margin:0 0 12px;color:#7a7569}.traits{display:grid;grid-template-columns:1fr 1fr;gap:12px}.trait{border-top:1px solid var(--line);padding-top:8px;font-weight:750;font-size:13px}.trait span{display:block;color:var(--muted);font-size:12px;font-weight:450;margin-top:3px}.callout{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:27px 30px;background:var(--green);border:1px solid #aec38c;border-radius:10px;margin:0 0 54px}.callout h2{font-size:28px}.callout p{font-size:14px;color:#4a5541;margin-top:6px}.footer{border-top:1px solid var(--line);padding:23px 0 34px;display:flex;justify-content:space-between;gap:15px;font-size:12px;color:var(--muted)}.footer a{color:var(--ink);font-weight:650}.footer a:hover{text-decoration:underline}@media(max-width:800px){.hero{grid-template-columns:1fr;padding:64px 0 48px;gap:24px}.hero-side{max-width:600px}.hero-side p{margin-bottom:16px}.art{height:270px;padding:22px}.about{gap:26px}.projectcopy{padding:20px}.products{gap:13px}.navlinks{gap:15px}}@media(max-width:600px){.shell{width:calc(100% - 34px)}.nav{height:65px}.navlinks{gap:12px;font-size:12px}.navlinks .contact{padding:6px 9px}.wordmark{font-size:20px}.hero h1{font-size:clamp(48px,12vw,67px)}.products,.about{grid-template-columns:1fr}.sectionhead h2{font-size:29px}.sectionhead span{font-size:11px}.art{height:282px}.about{padding:43px 0}.callout{flex-direction:column;align-items:flex-start;padding:24px}.footer{flex-wrap:wrap}.traits{gap:12px}.titleline h3{font-size:29px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}} 
+</style>
+<link rel="canonical" href="https://sullie.dev/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f8f7f1">
+<script defer src="https://analytics.ohnoapanic.click/script.js" data-website-id="94035793-4e53-4a2b-ad66-ce417a020b32"></script>
+</head>
+<body>
+<div class="shell">
+<header class="nav"><a class="wordmark" href="#top">sullie<i>.</i>dev</a><nav class="navlinks" aria-label="Primary navigation"><a href="#products">Products</a><a href="#about">About</a><a class="contact" href="/contact/">Contact ↗</a></nav></header>
+<main id="top">
+<section class="hero"><div><div class="eyebrow"><span class="dot"></span> Independent software maker · Ireland</div><h1>Small tools.<br><em>Real problems.</em></h1></div><div class="hero-side"><p>Hey, I’m Eoghan. I build small, practical software products that make everyday digital life a little easier.</p><a class="button" href="#products">Explore my products <span aria-hidden="true">↓</span></a></div></section>
+<section id="products"><div class="sectionhead"><h2>What I'm building.</h2></div><div class="products">
+<article class="product"><div class="art blurb"><span class="watermark" aria-hidden="true">;b</span><div class="miniapp"><div class="browserline"><span></span><span></span><span></span><b>Blurb’d</b></div><div class="miniheader">Your blurbs <strong>Local-first</strong></div><div class="snippet"><code>;thanks</code><span class="expanded" id="expansion" aria-live="polite">Type a shortcut. Get your time back.</span></div><button class="try" id="expand" type="button">Try expanding ↗</button></div></div><div class="projectcopy"><div class="titleline"><h3>Blurb’d</h3><span class="badge">In development</span></div><p>A modern text expander for the browser. Save the things you type over and over, then bring them back with a tiny shortcut.</p><div class="chips"><span class="chip">Productivity</span><span class="chip">Chrome extension</span><span class="chip">Local-first</span></div><div class="label">Less typing. More doing.</div></div></article>
+<article class="product"><div class="art plain"><span class="watermark" aria-hidden="true">Aa</span><div class="privacy"><div class="privacy-top"><strong>plainly<span style="color:#e45139">.</span></strong><small>EXAMPLE</small></div><h4>Your privacy, at a glance.</h4><div class="privacy-line"><i>✓</i> Data collection explained</div><div class="privacy-line"><i>↗</i> Know what's shared</div><div class="privacy-line"><i>☆</i> Understand your choices</div><button class="policy-toggle" id="policy" type="button" aria-expanded="false" aria-controls="privacy-extra">Show example summary ↓</button><p class="privacy-extra" id="privacy-extra" hidden>Illustrative summary: this website uses analytics to understand visits. A full policy provides the details.</p></div></div><div class="projectcopy"><div class="titleline"><h3>GetPlainly</h3><span class="badge early">In development</span></div><p>Privacy policies made human. An embeddable widget that helps businesses present important policy details in words people actually read.</p><div class="chips"><span class="chip">Privacy</span><span class="chip">Micro SaaS</span><span class="chip">Web widget</span></div><div class="label">Policies made human.</div></div></article>
+</div></section>
+<section id="about" class="about"><div><span class="label">A little about me</span><h2>One person.<br>A lot of ideas.</h2></div><div><p>I'm an independent maker and developer based in Cork, Ireland, with a background in technical support and web technology. Working with real people and real problems is what shapes the things I build.</p><p>I like uncomplicated products, thoughtful design, and software that earns its place in someone's day.</p><div class="traits"><div class="trait">Keep it small<span>Focused, useful products</span></div><div class="trait">Respect the user<span>Privacy and simplicity by design</span></div></div></div></section>
+<section class="callout"><div><h2>Let's talk software.</h2><p>Feedback, ideas, or just a hello — I'd love to hear from you.</p></div><a class="button" href="/contact/">Get in touch ↗</a></section>
+</main><footer class="footer"><span>© 2026 Eoghan Sullivan · Made in Ireland</span><span><a href="https://github.com/o-inn">GitHub ↗</a></span></footer>
+</div>
+<script>const exp=document.getElementById('expand'),output=document.getElementById('expansion');exp.addEventListener('click',()=>{const expanded=exp.dataset.expanded==='true';exp.dataset.expanded=String(!expanded);output.textContent=expanded?'Type a shortcut. Get your time back.':'Thanks for getting in touch! Let me know if you need anything else.';exp.textContent=expanded?'Try expanding ↗':'Reset example ↺'});const toggle=document.getElementById('policy'),extra=document.getElementById('privacy-extra');toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')==='true';toggle.setAttribute('aria-expanded',String(!open));extra.hidden=open;toggle.textContent=open?'Show example summary ↓':'Hide example summary ↑'});</script>
+</body>
+</html>
