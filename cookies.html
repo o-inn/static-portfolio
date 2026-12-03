@@ -1,0 +1,38 @@
+---
+permalink: /cookies/
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cookie policy | sullie.dev</title>
+<link rel="canonical" href="https://sullie.dev/cookies/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f7f1;color:#23231f;font:1rem/1.65 system-ui,sans-serif}.shell{width:min(720px,calc(100% - 40px));margin:auto}header,footer{padding:22px 0;border-bottom:1px solid #deddd3}main{padding:36px 0}footer{border-top:1px solid #deddd3;border-bottom:0;display:flex;flex-wrap:wrap;gap:16px}a{color:#40592c;text-underline-offset:3px}h1{font-size:clamp(2.25rem,7vw,3.5rem);line-height:1.1;margin:.2em 0}h2{margin:1.35em 0 .35em;font-size:1.25rem}p{margin:.5em 0}time{color:#59584f;font-size:.875rem}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><a href="/">sullie.dev</a></header>
+<main>
+<h1>Cookie policy</h1>
+<p><time datetime="2026-12-03">Updated 3 December 2026</time></p>
+<p>This policy explains how sullie.dev uses analytics and browser storage.</p>
+<h2>Analytics preferences</h2>
+<p>Your browser stores your Accept or Decline choice in local storage under <code>sullie-analytics-v1</code>. The choice has no automatic expiry. You can change it using <strong>Privacy preferences</strong> in the footer or clear it by deleting site data in your browser.</p>
+<h2>Cloudflare Web Analytics</h2>
+<p>Cloudflare Web Analytics loads after you accept it. It uses no cookies and reports information such as pages visited, referring sites, approximate country, browser and device type, and page performance. You can switch it off through Privacy preferences.</p>
+<h2>Homepage analytics</h2>
+<p>The homepage also requests an analytics script from <code>analytics.ohnoapanic.click</code>. This request is separate from the Cloudflare choice and can occur before you select a preference.</p>
+<h2>Hosting</h2>
+<p>GitHub Pages hosts this site and logs visitors’ IP addresses for security. This happens regardless of your analytics choice.</p>
+<h2>Contact</h2>
+<p>For questions about this policy, email <a href="mailto:sullie.dev@proton.me">sullie.dev@proton.me</a>.</p>
+</main>
+<footer><a href="/">Home</a><a href="/contact/">Contact</a></footer>
+</div>
+<style>#analytics-banner{position:fixed;bottom:16px;left:16px;right:16px;max-width:440px;margin-left:auto;z-index:1000;background:#fffefa;color:#23231f;border:1px solid #deddd3;border-radius:12px;padding:20px;box-shadow:0 8px 30px #0002}#analytics-banner[hidden]{display:none}#analytics-banner p{font-size:14px;margin:8px 0 14px}#analytics-banner button{font:inherit;font-size:14px;font-weight:650;border:1px solid #75845e;border-radius:6px;padding:10px 14px;background:#fffefa;color:#23231f;cursor:pointer}#analytics-banner button:hover{background:#e8eddd}#privacy-settings{font:inherit;color:inherit;background:none;border:0;text-decoration:underline;cursor:pointer}</style><aside id="analytics-banner" hidden aria-label="Analytics preferences"><strong>Your privacy matters.</strong><p>We use optional, cookieless Cloudflare analytics to understand visits and website performance. Your choice is saved on this device.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="analytics-accept">Accept analytics</button><button id="analytics-decline">Decline</button></div></aside><script>(()=>{const key='sullie-analytics-v1',banner=document.getElementById('analytics-banner');let choice=null;try{choice=localStorage.getItem(key)}catch{}let loaded=false;function load(){if(loaded)return;loaded=true;const s=document.createElement('script');s.src='https://static.cloudflareinsights.com/beacon.min.js';s.type='module';s.setAttribute('data-cf-beacon',JSON.stringify({token:'7eb5d88d895c46a0bb59c9b9c6fa5776'}));document.head.appendChild(s)}function save(value){try{localStorage.setItem(key,value)}catch{}banner.hidden=true;if(value==='yes')load();else if(loaded){location.reload()}}document.getElementById('analytics-accept').onclick=()=>save('yes');document.getElementById('analytics-decline').onclick=()=>save('no');const settings=document.createElement('button');settings.id='privacy-settings';settings.textContent='Privacy preferences';settings.onclick=()=>{banner.hidden=false;document.getElementById('analytics-accept').focus()};(document.querySelector('footer')||document.body).appendChild(settings);if(choice==='yes')load();else if(choice!=='no')banner.hidden=false})();</script>
+</body>
+</html>
