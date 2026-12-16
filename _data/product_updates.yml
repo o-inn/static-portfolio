@@ -1,0 +1,11 @@
+- product: Blurb’d 1.1.0
+  status: Submitted for review
+  title: Type shortcuts directly in Google Docs
+  summary: Supported plain-text snippets expand as you type. You can turn Docs expansion off without disabling it elsewhere.
+  url: https://blurbd.xyz/changelog
+  link: Read the Blurb’d changelog
+- product: Simplyplain
+  title: Try a policy summary before you install
+  summary: Switch between sample policy tabs to see how Simplyplain makes important details easier to scan.
+  url: /#products
+  link: Try the Simplyplain demo

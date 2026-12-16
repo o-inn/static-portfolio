@@ -1,0 +1,37 @@
+---
+permalink: /whats-new/
+layout: null
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What’s new — sullie.dev</title>
+<meta name="description" content="Product updates from Eoghan Sullivan, independent software maker.">
+<link rel="canonical" href="https://sullie.dev/whats-new/">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f7f1;color:#23231f;font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit;text-underline-offset:4px}a:focus-visible{outline:3px solid #467e47;outline-offset:4px}.shell{width:min(760px,calc(100% - 40px));margin:auto}header{padding:22px 0;border-bottom:1px solid #deddd3}.wordmark{font-size:23px;font-weight:850;letter-spacing:-1.6px;text-decoration:none}.wordmark span{color:#68894e}main{padding:clamp(38px,8vw,82px) 0}.kicker,.meta{font-size:12px;font-weight:750;letter-spacing:.08em;text-transform:uppercase}h1,h2{letter-spacing:-.05em;line-height:1.08}h1{font-size:clamp(48px,9vw,76px);margin:8px 0 14px}h2{font-size:clamp(26px,5vw,36px);margin:7px 0 10px}p{color:#646358;margin:0 0 13px}.intro{margin-bottom:38px}ol{list-style:none;padding:0;margin:0}li{border-top:1px solid #deddd3;padding:24px 0}.meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.status{background:#e8eccc;border-radius:4px;padding:2px 6px}li a{font-weight:650}
+</style>
+</head>
+<body>
+<header class="shell"><a class="wordmark" href="/" aria-label="sullie.dev home">sullie<span>.</span>dev</a></header>
+<main class="shell">
+<div class="intro">
+<p class="kicker">Product updates</p>
+<h1>What’s new</h1>
+<p>Notable changes across the small tools I build.</p>
+</div>
+<ol role="list">
+{% for update in site.data.product_updates %}
+  <li><article>
+    <div class="meta"><span>{{ update.product | escape }}</span>{% if update.status %}<span class="status">{{ update.status | escape }}</span>{% endif %}</div>
+    <h2>{{ update.title | escape }}</h2>
+    <p>{{ update.summary | escape }}</p>
+    <a href="{{ update.url | escape }}">{{ update.link | escape }}</a>
+  </article></li>
+{% endfor %}
+</ol>
+</main>
+</body>
+</html>
